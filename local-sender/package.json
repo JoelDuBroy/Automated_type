@@ -1,0 +1,11 @@
+{
+  "name": "remote-typist-sender",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local sender, control UI, and protocol test harness for Remote Typist",
+  "scripts": {
+    "test": "node --test test/sender.test.js",
+    "mock": "node mock-server.js",
+    "ui": "node ui-server.js"
+  }
+}

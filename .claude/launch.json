@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "control-ui",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["local-sender/ui-server.js"],
+      "port": 8790
+    },
+    {
+      "name": "mock-friend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["local-sender/mock-server.js"],
+      "port": 8788
+    },
+    {
+      "name": "control-ui-alt",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set UI_PORT=8791&& node local-sender/ui-server.js"],
+      "port": 8791
+    },
+    {
+      "name": "mock-friend-alt",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set PORT=8798&& node local-sender/mock-server.js"],
+      "port": 8798
+    }
+  ]
+}

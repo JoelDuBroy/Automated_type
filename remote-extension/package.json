@@ -1,0 +1,140 @@
+{
+  "name": "remote-typist",
+  "displayName": "Black Rabbit",
+  "description": "Automated agent: receives a problem from another machine and types the solution into VS Code (synthetic input — no human is at the keyboard), then builds and tests it.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node --test test/toolchains.test.js test/extension.test.js test/typing-rhythm.test.js test/mouse-path.test.js test/typing-plan.test.js test/editor-typing.test.js"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      { "command": "remoteTypist.setApiKey", "title": "Remote Typist: Set LLM API Key" },
+      { "command": "remoteTypist.startServer", "title": "Remote Typist: Start Listener" },
+      { "command": "remoteTypist.stopServer", "title": "Remote Typist: Stop Listener" },
+      { "command": "remoteTypist.showStatus", "title": "Remote Typist: Show Status" }
+    ],
+    "configuration": {
+      "title": "Remote Typist",
+      "properties": {
+        "remoteTypist.host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Listen address. Keep loopback and reach it through SSH tunnel / VPN."
+        },
+        "remoteTypist.port": {
+          "type": "number",
+          "default": 8787,
+          "description": "Listener port on the friend's computer."
+        },
+        "remoteTypist.token": {
+          "type": "string",
+          "default": "CHANGE-ME",
+          "description": "Shared secret. The local sender must send the same value as Bearer token. While this is empty or still CHANGE-ME, every request is rejected."
+        },
+        "remoteTypist.allowJobBaseUrl": {
+          "type": "boolean",
+          "default": false,
+          "description": "Let a job's options.baseUrl replace remoteTypist.baseUrl. Off by default because the LLM API key is sent to that URL."
+        },
+        "remoteTypist.repoRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path of the repository to edit. Empty means the first workspace folder."
+        },
+        "remoteTypist.baseUrl": {
+          "type": "string",
+          "default": "https://integrate.api.nvidia.com/v1",
+          "description": "OpenAI-compatible chat completions base URL. NVIDIA NIM (build.nvidia.com): https://integrate.api.nvidia.com/v1 . Anthropic (Claude): https://api.anthropic.com/v1 . Gemini: https://generativelanguage.googleapis.com/v1beta/openai . OpenCode: https://opencode.ai/inference/openai/v1 . The API key must come from the same provider as this URL."
+        },
+        "remoteTypist.model": {
+          "type": "string",
+          "default": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "description": "Model id used to plan edits. NVIDIA free Nemotron: nvidia/nemotron-3.5-lightning-30b-a3b (or nvidia/nemotron-3.5-bolt-e4b). Anthropic: claude-opus-5-5, claude-sonnet-5-5 or claude-haiku-5-5. Must be a model of the provider in remoteTypist.baseUrl."
+        },
+        "remoteTypist.typingDelayMs": {
+          "type": "number",
+          "default": 96,
+          "description": "Base delay per typed character. Higher feels more human (about 90-120)."
+        },
+        "remoteTypist.chunkChars": {
+          "type": "number",
+          "default": 1,
+          "description": "Characters typed per keystroke. 1 = real character-by-character typing."
+        },
+        "remoteTypist.humanize": {
+          "type": "boolean",
+          "default": true,
+          "description": "Occasional backspace/retype and pauses while typing."
+        },
+        "remoteTypist.humanInput.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Move the real OS mouse cursor, click and wheel-scroll on the friend's desktop. Windows uses user32, Linux uses xdotool."
+        },
+        "remoteTypist.mouse.editorOffsetX": {
+          "type": "number",
+          "default": 360,
+          "description": "Editor click X offset from the VS Code window's left edge."
+        },
+        "remoteTypist.mouse.editorOffsetY": {
+          "type": "number",
+          "default": 220,
+          "description": "Editor click Y offset from the VS Code window's top edge."
+        },
+        "remoteTypist.explorerFileCreation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Create new files and folders by hand in the Explorer (New File / New Folder, type the name with real key presses, Enter). Needs the OS input backend; falls back to creating the file directly if the entry does not appear."
+        },
+        "remoteTypist.dismissNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Between actions, hide pop-up notifications that sit over the work. They stay listed under the bell icon. This extension's own 'automated agent' notice is never hidden."
+        },
+        "remoteTypist.autoInstallTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "When a build or test fails because a tool is missing (compiler, mvn, pytest, ...), install the matching Debian package with `sudo -n apt-get` and try again. sudo is never given a password: if one is required, the command is reported for the owner to run."
+        },
+        "remoteTypist.mouse.explorerOffsetX": {
+          "type": "number",
+          "default": 120,
+          "description": "Explorer tree hover X offset from the VS Code window's left edge."
+        },
+        "remoteTypist.mouse.explorerOffsetY": {
+          "type": "number",
+          "default": 220,
+          "description": "Explorer tree hover Y offset from the VS Code window's top edge."
+        },
+        "remoteTypist.mouse.terminalRatio": {
+          "type": "number",
+          "default": 0.72,
+          "description": "Terminal click Y position as a fraction of VS Code window height."
+        },
+        "remoteTypist.mouse.speed": {
+          "type": "number",
+          "default": 1,
+          "description": "Cursor movement speed multiplier (0.2-5). 1 is the default pace; 2 is twice as fast, 0.5 half as fast."
+        },
+        "remoteTypist.mouse.decisionMinMs": {
+          "type": "number",
+          "default": 560,
+          "description": "Minimum hesitation before deciding to move the mouse."
+        },
+        "remoteTypist.mouse.decisionMaxMs": {
+          "type": "number",
+          "default": 1800,
+          "description": "Maximum hesitation before deciding to move the mouse (plus rare longer thinking pauses)."
+        }
+      }
+    }
+  }
+}

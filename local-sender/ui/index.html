@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Black Rabbit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="hero">
+      <span class="brand-icon" role="img" aria-label="Black Rabbit">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="6" width="19" height="12" rx="2" />
+          <path d="M6 9.5h0M9 9.5h0M12 9.5h0M15 9.5h0M18 9.5h0M6 12.5h0M9 12.5h0M12 12.5h0M15 12.5h0M18 12.5h0M8.5 15.5h7" />
+        </svg>
+      </span>
+    </header>
+
+    <section class="panel connect" aria-label="Connection">
+      <h2>Connection</h2>
+      <div class="grid two">
+        <label>
+          <span>Friend server</span>
+          <input id="server" type="url" value="http://127.0.0.1:8787" autocomplete="off" />
+        </label>
+        <label>
+          <span>Bearer token</span>
+          <input id="token" type="password" value="change-this-to-a-strong-secret" autocomplete="off" />
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" id="btnHealth" class="ghost">Check health</button>
+        <span id="health" class="status muted">idle</span>
+      </div>
+    </section>
+
+    <section class="panel prompt" aria-label="Prompt">
+      <div class="row between">
+        <h2>Prompt</h2>
+        <button type="button" id="btnLoadExample" class="ghost">Load example</button>
+      </div>
+      <p class="hint">Paste a real task brief only. <strong>Start</strong> begins a job; <strong>Send now</strong> changes the requirement mid-run. <strong>Ask</strong> asks a question about the project without changing anything: the answer comes as narration, and the code it refers to is highlighted on the friend PC. Files, setup, build, and tests are handled on the friend PC.</p>
+      <textarea id="promptText" spellcheck="true" rows="10" aria-label="Prompt" placeholder="What should the senior do on the friend PC?"></textarea>
+      <p id="promptNote" class="hint muted-line">Ready.</p>
+    </section>
+
+    <section class="panel controls" aria-label="Controls">
+      <div class="row wrap gap">
+        <button type="button" id="btnStart" class="primary">Start</button>
+        <button type="button" id="btnSendNow" class="primary-soft">Send now</button>
+        <button type="button" id="btnAsk" class="primary-soft">Ask</button>
+        <button type="button" id="btnPause" class="warn" disabled>Pause</button>
+        <button type="button" id="btnResume" class="ok" disabled>Resume</button>
+        <button type="button" id="btnCancel" class="danger" disabled>Cancel</button>
+        <button type="button" id="btnClear" class="ghost">Clear log</button>
+      </div>
+      <div class="speed" aria-label="Speed">
+        <label class="speed-main">
+          <span>Typing speed <strong id="speedValue">96 ms / key</strong></span>
+          <input id="speedDelay" type="range" min="5" max="300" step="1" value="96" />
+          <span class="speed-scale"><em>faster</em><em>slower</em></span>
+        </label>
+        <label class="speed-chunk">
+          <span>Characters per keystroke</span>
+          <input id="speedChunk" type="number" min="1" max="200" step="1" value="1" />
+        </label>
+      </div>
+      <p id="speedNote" class="hint muted-line">Applies to the next job, and immediately to a running one.</p>
+      <div class="scripted" aria-label="Scripted steps">
+        <label class="check">
+          <input id="optFailFirst" type="checkbox" checked />
+          <span>Scripted first failure <em>— the first build/test run fails once, then the fix passes</em></span>
+        </label>
+        <label class="check">
+          <input id="optTypo" type="checkbox" checked />
+          <span>Scripted typo <em>— one mistyped character, corrected at once</em></span>
+        </label>
+      </div>
+      <p id="scriptedNote" class="hint muted-line">These apply to the next job you start.</p>
+      <div class="meta">
+        <span>State <strong id="state">idle</strong></span>
+        <span>Job <code id="jobId">—</code></span>
+      </div>
+    </section>
+
+    <section class="panel feed" aria-label="Live narration">
+      <div class="row between">
+        <h2>Live narration</h2>
+        <div class="lang-hint"><span class="pill en">EN</span><span class="pill fr">FR</span></div>
+      </div>
+      <div id="feed" class="feed-list" role="log" aria-live="polite"></div>
+    </section>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "problem": "We need a small Node helper for blog URLs. Create src/slugify.js that exports slugify(text): lowercase, trim, replace any run of non-alphanumeric characters with a single hyphen, and strip leading/trailing hyphens. Empty or non-string input returns \"\". Use CommonJS module.exports. Add test/slugify.test.js covering a normal title with spaces, punctuation/collapsing hyphens, and empty input. package.json should include build and test scripts so npm run build and npm test can verify the module.",
+  "files": [],
+  "repo": "",
+  "setup": "",
+  "build": "",
+  "test": "",
+  "options": {
+    "typingDelayMs": 96,
+    "requireFailThenPass": true,
+    "chunkChars": 1,
+    "humanize": true,
+    "forceTypoOnce": true,
+    "autoSetup": true,
+    "maxRounds": 5
+  }
+}

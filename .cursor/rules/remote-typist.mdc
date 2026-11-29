@@ -1,0 +1,18 @@
+---
+description: Remote Typist project rules — always follow AGENT.md
+alwaysApply: true
+---
+
+# Remote Typist
+
+Always follow the repository root file **AGENT.md**.
+
+Critical reminders:
+
+- English only in code/config/docs/UI/narration strings (no Korean in repo files).
+- Live narration = full first-person senior prose in EN + FR, synced to friend-PC SSE events.
+- One Prompt box; Start / Send now (steer) / Pause / Resume / Cancel.
+- Env setup via `setup` + `autoSetup` + one recovery reinstall on env-like verify failures.
+- Default solve arc: one typo catch, one run-stage miss, then green success.
+- Prefer UI Live narration at :8790 for real-time speech; chat relay is slower.
+- Do not remove these behaviors unless the user explicitly asks.
